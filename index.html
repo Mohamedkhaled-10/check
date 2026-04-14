@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>قائمة مهام زراعة</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #f0f5f1;
+            color: #333;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+        }
+        .container {
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            max-width: 650px;
+            width: 100%;
+        }
+        h1 {
+            text-align: center;
+            color: #2e7d32;
+            border-bottom: 2px solid #2e7d32;
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+        }
+        h2 {
+            color: #4caf50;
+            font-size: 1.2em;
+            margin-top: 25px;
+            border-right: 4px solid #4caf50;
+            padding-right: 10px;
+            background-color: #f9fbf9;
+            padding: 5px 10px;
+            border-radius: 4px;
+        }
+        .task-list {
+            list-style-type: none;
+            padding: 0;
+        }
+        .task-item {
+            display: flex;
+            align-items: center;
+            background-color: #ffffff;
+            margin-bottom: 10px;
+            padding: 12px 15px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            border: 1px solid #e0e0e0;
+        }
+        .task-item:hover {
+            background-color: #e8f5e9;
+            border-color: #a5d6a7;
+            transform: translateY(-2px);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        input[type="checkbox"] {
+            width: 22px;
+            height: 22px;
+            margin-left: 15px;
+            accent-color: #2e7d32;
+            cursor: pointer;
+        }
+        label {
+            cursor: pointer;
+            flex-grow: 1;
+            font-size: 1.1em;
+            transition: color 0.3s, text-decoration 0.3s;
+            user-select: none;
+        }
+        .completed label {
+            text-decoration: line-through;
+            color: #9e9e9e;
+        }
+        .completed {
+            background-color: #f5f5f5;
+            border-color: #f5f5f5;
+            opacity: 0.8;
+        }
+        .completed:hover {
+            transform: none;
+            box-shadow: none;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>✅ مهام الكلية (زراعة) - قائمة الطباعة</h1>
+
+    <h2>📋 كراسات الأنشطة والملازم الكاملة</h2>
+    <ul class="task-list">
+        <li class="task-item"><input type="checkbox" id="task1"><label for="task1">الإنتاج: طباعة كراسة الأنشطة كاملة (17 صفحة).</label></li>
+        <li class="task-item"><input type="checkbox" id="task2"><label for="task2">الكيمياء: طباعة كراسة الأنشطة كاملة (43 صفحة).</label></li>
+        <li class="task-item"><input type="checkbox" id="task3"><label for="task3">الإحصاء (عملي): طباعة كراسة الأنشطة (تدريبات وبنك أسئلة - 35 صفحة).</label></li>
+    </ul>
+
+    <h2>🔬 العملي والتحديدات المخصصة</h2>
+    <ul class="task-list">
+        <li class="task-item"><input type="checkbox" id="task4"><label for="task4">الحشرات (عملي): طباعة الصفحة الأولى والصفحة الثالثة فقط.</label></li>
+        <li class="task-item"><input type="checkbox" id="task5"><label for="task5">المساحة (عملي): الطباعة والمذاكرة حتى صفحة 29.</label></li>
+        <li class="task-item"><input type="checkbox" id="task6"><label for="task6">الاقتصاد (عملي): الطباعة والمذاكرة حتى صفحة 33.</label></li>
+    </ul>
+
+    <h2>🧮 الإحصاء (نظري)</h2>
+    <ul class="task-list">
+        <li class="task-item"><input type="checkbox" id="task7"><label for="task7">طباعة الصفحات: 15، 16، 17.</label></li>
+        <li class="task-item"><input type="checkbox" id="task8"><label for="task8">طباعة الصفحات: 29، 30، 31.</label></li>
+        <li class="task-item"><input type="checkbox" id="task9"><label for="task9">طباعة الصفحات: من 60 إلى 63.</label></li>
+    </ul>
+
+    <h2>🇬🇧 اللغة الإنجليزية</h2>
+    <ul class="task-list">
+        <li class="task-item"><input type="checkbox" id="task10"><label for="task10">طباعة ترجمتين الوحدة الأولى والثانية (ص 19 و 20).</label></li>
+        <li class="task-item"><input type="checkbox" id="task11"><label for="task11">طباعة الصفحات: من 6 إلى 9.</label></li>
+        <li class="task-item"><input type="checkbox" id="task12"><label for="task12">طباعة الصفحات المتفرقة: 27، 28، 37، 38.</label></li>
+    </ul>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+
+<script>
+    // 1. تهيئة فايربيز باستخدام الكونفج الخاص بك
+    const firebaseConfig = {
+        apiKey: "AIzaSyDHdytx9Zicc4gi92fJz6b3IPnrAweLLp0",
+        authDomain: "actor-d244f.firebaseapp.com",
+        databaseURL: "https://actor-d244f-default-rtdb.europe-west1.firebasedatabase.app",
+        projectId: "actor-d244f",
+        storageBucket: "actor-d244f.firebasestorage.app",
+        messagingSenderId: "163741303451",
+        appId: "1:163741303451:web:10bde58d517cb15c94bc3e",
+        measurementId: "G-WNGKV3EVQK"
+    };
+    
+    firebase.initializeApp(firebaseConfig);
+    const db = firebase.database();
+    
+    // مسار حفظ المهام في الداتا بيز
+    const tasksRef = db.ref('tasks_ahmed_agri');
+
+    document.addEventListener('DOMContentLoaded', () => {
+        const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+
+        // 2. استماع للتحديثات المباشرة من الداتا بيز (Real-time Sync)
+        tasksRef.on('value', (snapshot) => {
+            const data = snapshot.val() || {};
+            
+            checkboxes.forEach(checkbox => {
+                // لو المهمة مسجلة في فايربيز إنها خلصت (true)
+                if (data[checkbox.id] === true) {
+                    checkbox.checked = true;
+                    checkbox.parentElement.classList.add('completed');
+                } else {
+                    checkbox.checked = false;
+                    checkbox.parentElement.classList.remove('completed');
+                }
+            });
+        });
+
+        // 3. تحديث فايربيز لما تضغط على أي مربع
+        checkboxes.forEach(checkbox => {
+            checkbox.addEventListener('change', function() {
+                // هيبعت حالة المربع (true أو false) لفايربيز مباشرة
+                tasksRef.child(this.id).set(this.checked);
+            });
+        });
+    });
+</script>
+
+</body>
+</html>
